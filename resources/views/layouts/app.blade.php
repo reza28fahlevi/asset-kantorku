@@ -5,14 +5,14 @@
     $link = fn ($label, $route, $active, $perm = [], $badge = null) => compact('label', 'route', 'active', 'perm', 'badge');
     $menu = [
         ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'dashboard', 'active' => 'dashboard', 'perm' => ['dashboard.view']],
-        ['label' => 'Asset Register', 'icon' => 'inventory_2', 'active' => ['assets.*'], 'perm' => ['asset.view'], 'children' => [
-            $link('Katalog Aset', 'assets.index', ['assets.index', 'assets.show', 'assets.edit'], ['asset.view']),
-            $link('Registrasi Aset', 'assets.create', 'assets.create', ['asset.create']),
-        ]],
         ['label' => 'Approval Inbox', 'icon' => 'mark_email_unread', 'route' => 'approvals.index', 'active' => 'approvals.*', 'perm' => ['approval.decide'], 'badge' => $pendingApprovalCount],
         ['label' => 'Pengadaan Aset', 'icon' => 'shopping_cart_checkout', 'active' => ['procurements.*'], 'children' => [
             $link('Ajukan Pengadaan', 'procurements.create', 'procurements.create', ['procurement.create']),
             $link('Daftar Pengadaan', 'procurements.index', ['procurements.index', 'procurements.show', 'procurements.receive-form']),
+        ]],
+        ['label' => 'Asset Register', 'icon' => 'inventory_2', 'active' => ['assets.*'], 'perm' => ['asset.view'], 'children' => [
+            $link('Katalog Aset', 'assets.index', ['assets.index', 'assets.show', 'assets.edit'], ['asset.view']),
+            $link('Registrasi Aset', 'assets.create', 'assets.create', ['asset.create']),
         ]],
         ['label' => 'Serah Terima Aset', 'icon' => 'assignment_ind', 'active' => ['assignments.*'], 'children' => [
             $link('Ajukan Serah Terima', 'assignments.create', 'assignments.create', ['assignment.create']),
