@@ -3,7 +3,7 @@ services:
   app:
     build: .
     image: asset-kantorku:latest
-    container_name: app-tugas-1
+    container_name: asset-kantorku
     restart: unless-stopped
     env_file:
       - .env
