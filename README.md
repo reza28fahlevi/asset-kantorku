@@ -3,8 +3,8 @@
 Aplikasi manajemen aset kantor: pengadaan, registrasi, serah terima, peminjaman, sampai penghapusan (disposal) aset, semuanya dengan approval manager dan audit trail.
 
 Dokumen terkait:
-- [BUSINESS_PROCESS_AND_DESIGN.md](BUSINESS_PROCESS_AND_DESIGN.md) — rancangan proses bisnis, flowchart, dan ERD.
-- [DEPLOY.md](DEPLOY.md) dan [DOCKER.md](DOCKER.md) — cara instalasi dan deploy.
+- [docs/BUSINESS_PROCESS_AND_DESIGN.md](docs/BUSINESS_PROCESS_AND_DESIGN.md) — rancangan proses bisnis, flowchart, dan ERD.
+- [docs/DEPLOY.md](docs/DEPLOY.md) dan [docs/DOCKER.md](docs/DOCKER.md) — cara instalasi dan deploy.
 
 ---
 

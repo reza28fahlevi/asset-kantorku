@@ -2,7 +2,7 @@
 #
 # Image produksi Asset Kantorku: Nginx + PHP-FPM + scheduler dalam satu container.
 # Build : docker build -t asset-kantorku .
-# Jalan : lihat docker-compose.yml dan DOCKER.md
+# Jalan : lihat docker-compose.yml dan docs/DOCKER.md
 
 ARG PHP_VERSION=8.4
 
