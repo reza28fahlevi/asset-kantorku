@@ -1,15 +1,17 @@
 # Deploy dengan Docker
 
-Satu-satunya prasyarat di server: **Docker + Docker Compose**. PHP, Nginx, PostgreSQL, dan scheduler sudah ada di dalam container.
+Prasyarat di server aplikasi: **Docker + Docker Compose** dan akses jaringan ke server PostgreSQL terpisah. Container menjalankan PHP, Nginx, dan scheduler; database tidak disediakan oleh Compose.
 
 ## Instalasi pertama
 
 ```sh
 git clone <URL_REPOSITORY> asset-kantorku && cd asset-kantorku
 cp .env.docker.example .env
-nano .env                # isi APP_URL dan DB_PASSWORD (set RUN_SEED=true bila perlu data awal)
+nano .env                # isi APP_URL dan DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
 docker compose up -d --build
 ```
+
+Isi `DB_HOST` dengan alamat atau hostname server PostgreSQL yang dapat dijangkau dari container, bukan `localhost`. Pastikan PostgreSQL menerima koneksi dari server aplikasi dan firewall mengizinkan port database. Set `RUN_SEED=true` bila perlu data awal.
 
 Saat container start, otomatis: menunggu database → `migrate --force` → (opsional) seed → `optimize` → menjalankan Nginx, PHP-FPM, dan `schedule:work`.
 
@@ -29,11 +31,11 @@ docker compose up -d --build
 ```sh
 docker compose logs -f app                      # log aplikasi
 docker compose exec app php artisan <perintah>  # artisan
-docker compose exec db pg_dump -U assetkantorku -Fc asset_kantorku > backup.dump
 ```
 
 ## Catatan
 
-- Data persisten ada di volume `pgdata` (database) dan `storage` (lampiran, key). Backup keduanya.
+- Data aplikasi persisten ada di volume `storage` (lampiran, key). Backup volume tersebut dan database pada server PostgreSQL secara terpisah.
+- Jika sebelumnya menggunakan service `db`, data di volume `pgdata` lama tidak dipindahkan otomatis. Backup dan migrasikan data ke server PostgreSQL eksternal sebelum mengalihkan aplikasi; jangan hapus volume lama sebelum data diverifikasi.
 - HTTPS: taruh reverse proxy (Caddy/Nginx/Traefik/Cloudflare) di depan port `APP_PORT`.
-- Tanpa Compose (DB eksternal): `docker build -t asset-kantorku .` lalu `docker run -d -p 80:80 --env-file .env -v asset_storage:/var/www/html/storage asset-kantorku` dengan `DB_HOST` dkk. di `.env`.
+- Tanpa Compose: `docker build -t asset-kantorku .` lalu `docker run -d -p 80:80 --env-file .env -v asset_storage:/var/www/html/storage asset-kantorku` dengan konfigurasi database eksternal di `.env`.
